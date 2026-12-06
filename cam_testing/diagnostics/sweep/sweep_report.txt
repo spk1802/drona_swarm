@@ -1,0 +1,103 @@
+
+=== gear_6cm: gear (identify), 6 cm, 3.0 m, 4 markers ===
+setting                         fps  recall    id px dia  e2e ms   p95  B ms  cpu%  verdict
+color_1920x1080@30_auto          30    100%  100%   27.3    63.4    65   2.8    33  PASS
+color_1280x720@30_auto           30    100%  100%   18.2    44.8    46   0.7    20  PASS
+color_1280x720@30_exp50          30     98%  100%   18.2    48.8    59   2.3    25  PASS
+color_848x480@60_auto            60    100%  100%   12.1    22.0    23   0.9    16  PASS
+color_848x480@60_exp50           60     82%  100%   12.1    27.5    28   3.9    35  fail: recall 82%
+color_640x480@60_auto            60    100%  100%   12.1    21.4    22   1.0    14  PASS  <== best
+ir_1280x720@30_auto              30    100%    0%   13.0    21.3    22   1.1    22  fail: id 0%
+ir_1280x720@30_exp4000           30     25%    0%   13.0    46.3    64  24.5    85  fail: recall 25%, id 0%
+ir_848x480@90_auto               90     96%    0%    8.6    12.1    16   1.7    38  fail: recall 96%, id 0%
+ir_848x480@90_exp4000            90      6%    0%    8.6    16.6    17   4.3    63  fail: recall 6%, id 0%
+ir_640x480@90_auto               90     87%    0%    7.8    13.1    15   2.6    45  fail: recall 87%, id 0%
+-> best: color_640x480@60_auto  latency 21.4 ms (p95 22), 60 fps, WhyCon 1.0 ms, 14% of one core
+   5 of 11 settings pass; the next best: color_848x480@60_auto (22 ms), color_1280x720@30_auto (45 ms), color_1280x720@30_exp50 (49 ms)
+
+=== gear_8cm: gear (identify), 8 cm, 3.0 m, 4 markers ===
+setting                         fps  recall    id px dia  e2e ms   p95  B ms  cpu%  verdict
+color_1920x1080@30_auto          30    100%  100%   36.4    63.2    65   2.3    32  PASS
+color_1280x720@30_auto           30    100%  100%   24.3    44.9    46   0.7    21  PASS
+color_1280x720@30_exp50          30     83%  100%   24.3    55.6    68   9.1    45  fail: recall 83%
+color_848x480@60_auto            60    100%  100%   16.2    21.7    22   0.8    17  PASS
+color_848x480@60_exp50           60     51%  100%   16.2    29.1    29   5.5    45  fail: recall 51%
+color_640x480@60_auto            60    100%  100%   16.2    21.3    22   1.0    14  PASS
+ir_1280x720@30_auto              30    100%  100%   17.3    21.4    22   1.1    24  PASS
+ir_1280x720@30_exp4000           30     24%   99%   17.3    43.7    64  21.9    79  fail: recall 24%
+ir_848x480@90_auto               90     99%   97%   11.5    11.4    12   1.0    32  fail: id 97%
+ir_848x480@90_exp4000            90     12%   93%   11.5    17.2    18   4.9    67  fail: recall 12%, id 93%
+ir_640x480@90_auto               90    100%  100%   10.4    11.4    12   1.0    33  PASS  <== best
+-> best: ir_640x480@90_auto  latency 11.4 ms (p95 12), 90 fps, WhyCon 1.0 ms, 33% of one core
+   6 of 11 settings pass; the next best: color_640x480@60_auto (21 ms), ir_1280x720@30_auto (21 ms), color_848x480@60_auto (22 ms)
+
+=== plain_6cm: plain, 6 cm, 3.0 m, 4 markers ===
+setting                         fps  recall    id px dia  e2e ms   p95  B ms  cpu%  verdict
+color_1920x1080@30_auto          30    100%     -   27.3    66.5    82   2.5    34  PASS
+color_1280x720@30_auto           30    100%     -   18.2    58.1   117   1.2    22  PASS
+color_1280x720@30_exp50          30     95%     -   18.2    44.9    57   5.5    35  fail: recall 95%
+color_848x480@60_auto            60    100%     -   12.1    28.1    30   1.3    18  PASS
+color_848x480@60_exp50           60     88%     -   12.1    33.6    43   7.5    61  fail: recall 88%
+color_640x480@60_auto            60    100%     -   12.1    23.4    24   1.5    15  PASS  <== best
+ir_1280x720@30_auto              30    100%     -   13.0    25.2    26   1.9    34  PASS
+ir_1280x720@30_exp4000           30     28%     -   13.0   165.9   392 143.5    99  fail: recall 28%, drops 6%
+ir_848x480@90_auto               90     74%     -    8.6    22.1    31  11.2   112  fail: recall 74%
+ir_848x480@90_exp4000            90     25%     -    8.6    23.3    28  10.3   115  fail: recall 25%
+ir_640x480@90_auto               90      7%     -    7.8    18.3    24   7.5    99  fail: recall 7%
+-> best: color_640x480@60_auto  latency 23.4 ms (p95 24), 60 fps, WhyCon 1.5 ms, 15% of one core
+   5 of 11 settings pass; the next best: ir_1280x720@30_auto (25 ms), color_848x480@60_auto (28 ms), color_1280x720@30_auto (58 ms)
+
+=== plain_8cm: plain, 8 cm, 3.0 m, 4 markers ===
+setting                         fps  recall    id px dia  e2e ms   p95  B ms  cpu%  verdict
+color_1920x1080@30_auto          30    100%     -   36.4    64.4    75   2.6    32  PASS
+color_1280x720@30_auto           30    100%     -   24.3    48.0    49   1.0    22  PASS
+color_1280x720@30_exp50          30     86%     -   24.3    61.3    83  11.7    54  fail: recall 86%
+color_848x480@60_auto            59    100%     -   16.2    23.8    24   1.2    18  PASS
+color_848x480@60_exp50           60     84%     -   16.2    30.3    35   5.2    44  fail: recall 84%
+color_640x480@60_auto            60    100%     -   16.2    17.8    23   1.3    14  PASS
+ir_1280x720@30_auto              30    100%     -   17.3    38.9    43   1.7    30  PASS
+ir_1280x720@30_exp4000           30     32%     -   17.3   149.6   375 126.8    99  fail: recall 32%
+ir_848x480@90_auto               90    100%     -   11.5    12.2    13   1.3    40  PASS  <== best
+ir_848x480@90_exp4000            90     52%     -   11.5    20.1    24   7.1    92  fail: recall 52%
+ir_640x480@90_auto               88    100%     -   10.4   156.3   269   1.2    34  PASS
+-> best: ir_848x480@90_auto  latency 12.2 ms (p95 13), 90 fps, WhyCon 1.3 ms, 40% of one core
+   7 of 11 settings pass; the next best: color_640x480@60_auto (18 ms), color_848x480@60_auto (24 ms), ir_1280x720@30_auto (39 ms)
+
+=== which settings work for every setup (recall%, [id%]; * = PASS) ===
+setting                               gear_6cm        gear_8cm       plain_6cm       plain_8cm   all pass  latency
+color_1280x720@30_auto                100/100*        100/100*            100*            100*   YES      58 ms
+color_1280x720@30_exp50                98/100*          83/100              95              86            61 ms
+color_1920x1080@30_auto               100/100*        100/100*            100*            100*   YES      67 ms
+color_640x480@60_auto                 100/100*        100/100*            100*            100*   YES      23 ms
+color_848x480@60_auto                 100/100*        100/100*            100*            100*   YES      28 ms
+color_848x480@60_exp50                  82/100          51/100              88              84            34 ms
+ir_1280x720@30_auto                      100/0        100/100*            100*            100*            39 ms
+ir_1280x720@30_exp4000                    25/0           24/99              28              32            166 ms
+ir_640x480@90_auto                        87/0        100/100*               7            100*            156 ms
+ir_848x480@90_auto                        96/0           99/97              74            100*            22 ms
+ir_848x480@90_exp4000                      6/0           12/93              25              52            23 ms
+-> lowest-latency setting that passes ALL setups: color_640x480@60_auto
+
+=== smallest marker that is detected reliably (pixel diameter of the black ring) ===
+plain  tested 6 cm, 8 cm at 3.0 m: reliable from about 10.4 px; with margin 1.25: design for >= 13.0 px
+gear   tested 6 cm, 8 cm at 3.0 m: reliable from about 16.2 px; with margin 1.25: design for >= 20.2 px
+
+Marker diameter needed at 4.4 m  (= px * Z / fx; fx = focal length in pixels of that setting)
+setting                         fx px    plain cm     gear cm   best latency seen
+color_1280x720@30                 911         6.3         9.8   45 ms
+color_1920x1080@30               1366         4.2         6.5   63 ms
+color_640x480@60                  607         9.4        14.7   18 ms
+color_848x480@60                  607         9.4        14.7   22 ms
+ir_1280x720@30                    650         8.8        13.7   21 ms
+ir_640x480@90                     390        14.7        22.8   11 ms
+ir_848x480@90                     430        13.3        20.7   12 ms
+
+=== cost of identification (gear) vs plain ===
+over 10 matched (setting, diameter) pairs:
+  WhyCon time B       -0.31 ms   (decoding the gear every frame)
+  e2e latency        -18.98 ms
+  CPU                  -1.7 % of one core
+  recall               -0.0 points
+best passing latency: plain 12.2 ms, gear 11.4 ms
+minimum marker: plain 10.4 px vs gear 16.2 px  ->  gear needs a 1.56x larger marker for the same camera setting
+Plain markers also need your own identification step later: add its latency to the plain figures.

@@ -1,0 +1,99 @@
+x-common: &common
+  image: drona_swarm:dev
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: dev
+    provenance: false
+    args:
+      USER_UID: ${UID:-1000}
+      USER_GID: ${GID:-1000}
+      INSTALL_GAZEBO: ${INSTALL_GAZEBO:-yes}
+  network_mode: host
+  ipc: host
+  stdin_open: true
+  tty: true
+  environment:
+    DISPLAY: ${DISPLAY:-:0}
+    QT_X11_NO_MITSHM: "1"
+    ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+    RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+    ROS_LOCALHOST_ONLY: "1"
+    GZ_SIM_RESOURCE_PATH: ${GZ_SIM_RESOURCE_PATH:-/ws/src/drona_swarm/sim/models:/ws/src/drona_swarm/world_setup/drona_models}
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    CYCLONEDDS_URI: ${CYCLONEDDS_URI:-<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>200</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>}
+    GZ_IP: "127.0.0.1"
+    IGN_IP: "127.0.0.1"
+  volumes:
+    - ${WS_DIR:-../..}:/ws
+    - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    - gz_cache:/home/dev/.gz
+    - /dev/bus/usb:/dev/bus/usb
+  devices:
+    - /dev/dri:/dev/dri
+  device_cgroup_rules:
+    - "c 189:* rmw"
+    - "c 81:* rmw"
+  group_add:
+    - "${RENDER_GID:-993}"
+    - "${VIDEO_GID:-44}"
+  working_dir: /ws
+
+services:
+  dev:
+    <<: *common
+    container_name: drona_dev
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      ROS_LOCALHOST_ONLY: "1"
+      GZ_SIM_RESOURCE_PATH: ${GZ_SIM_RESOURCE_PATH:-/ws/src/drona_swarm/sim/models:/ws/src/drona_swarm/world_setup/drona_models}
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      CYCLONEDDS_URI: ${CYCLONEDDS_URI:-<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>200</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>}
+      GZ_IP: "127.0.0.1"
+      IGN_IP: "127.0.0.1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      __NV_PRIME_RENDER_OFFLOAD: "1"
+      __GLX_VENDOR_LIBRARY_NAME: nvidia
+      __EGL_VENDOR_LIBRARY_FILENAMES: /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  dev-cpu:
+    <<: *common
+    container_name: drona_dev_cpu
+    profiles: ["cpu"]
+    shm_size: 1gb
+
+  deploy:
+    image: drona_swarm:deploy
+    container_name: drona_deploy
+    profiles: ["deploy"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: deploy
+    network_mode: host
+    ipc: host
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      ROS_LOCALHOST_ONLY: "1"
+    volumes:
+      - ./config:/ws/src/drona_swarm/config:ro
+      - ./logs:/ws/logs
+
+volumes:
+  gz_cache:

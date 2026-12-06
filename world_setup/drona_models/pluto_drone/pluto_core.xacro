@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia ixx="6.42997e-05" ixy="-6.46402e-08" ixz="1.24717e-07"
+               iyy="6.60715e-05" iyz="5.49965e-09"
+               izz="0.000124132"/>
+    </inertial>
+
+    <visual name="pluto_visual">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model://pluto_drone/meshes/pluto.obj" scale="1.0 1.0 1.0"/>
+      </geometry>
+    </visual>
+
+    <visual name="whycode_marker">
+      <origin xyz="0 0 0.0255" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="model://pluto_drone/meshes/whycode/whycode_${marker_id}.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+
+    <collision name="pluto_collision">
+      <origin xyz="-0.000727873 -0.000256825 0.000993846" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.164421 0.163539 0.0484287"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <xacro:macro name="pluto_rotor_link" params="rotor_id x y z direction">
+    <link name="rotor_${rotor_id}">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="${prop_mass}"/>
+        <inertia ixx="3.29e-08" ixy="0.0" ixz="0.0"
+                 iyy="3.29e-08" iyz="0.0"
+                 izz="6.58e-08"/>
+      </inertial>
+
+      <visual name="rotor_${rotor_id}_visual">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="model://pluto_drone/meshes/prop_${direction}.obj" scale="1.0 1.0 1.0"/>
+        </geometry>
+      </visual>
+
+      <collision name="rotor_${rotor_id}_collision">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.02685" length="0.005"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="rotor_${rotor_id}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="rotor_${rotor_id}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:pluto_rotor_link rotor_id="0" x="${arm_x_front}" y="${arm_y_right}" z="0.0110283" direction="ccw"/>
+  <xacro:pluto_rotor_link rotor_id="1" x="${arm_x_rear}"  y="${arm_y_left}"  z="0.0112438" direction="ccw"/>
+  <xacro:pluto_rotor_link rotor_id="2" x="${arm_x_front}" y="${arm_y_left}"  z="0.0110273" direction="cw"/>
+  <xacro:pluto_rotor_link rotor_id="3" x="${arm_x_rear}"  y="${arm_y_right}" z="0.0102428" direction="cw"/>
+
+</robot>

@@ -1,0 +1,5 @@
+{
+    url: https://cad.onshape.com/documents/YOUR_DOC_ID/w/YOUR_WORKSPACE_ID/e/YOUR_ELEMENT_ID,
+    output_format: sdf,
+    assembly_name: Assembly 1
+}

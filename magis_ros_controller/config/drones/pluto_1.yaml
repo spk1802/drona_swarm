@@ -1,0 +1,25 @@
+/**:
+  ros__parameters:
+    swarm_host: 192.168.0.101
+    marker_id: 1
+
+    trim_roll: 0
+    trim_pitch: 0
+    acc_signs: [-1.0, -1.0, 1.0]
+    gyro_signs: [1.0, 1.0, 1.0]
+    att_signs: [1.0, 1.0, -1.0]
+
+    whycon_yaw_sign: -1.0
+    marker_z_offset: 0.03
+    tof_ground_offset: 0.03
+
+    kp_xy: 88.0
+    ki_xy: 12.0
+    kd_xy: 130.0
+    int_limit_xy: 1.5
+    kp_z: 1.0
+    ki_z: 0.05
+    kd_z: 0.0
+    kp_yaw: 100.0
+    rc_pitch_offset: -35.0
+    rc_roll_offset: -20.0

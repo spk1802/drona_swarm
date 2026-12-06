@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.11.4              # trajectory splines, filters, Hungarian assignment
+transforms3d==0.4.2        # required by ros-humble-tf-transformations
+pyyaml==6.0.2              # swarm / formation config files
+plutocontrol==2.0.0        # official lib: reference + quick bench tests (not used in the 50 Hz loop)
+cvxpy==1.5.4               # swarm_formation_node line planner (SCP); numpy-1.x compatible

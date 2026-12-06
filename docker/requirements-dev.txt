@@ -1,0 +1,5 @@
+opencv-contrib-python==4.10.0.84   # cv2.aruco.ArucoDetector API (>=4.7); numpy-1.x compatible
+matplotlib==3.8.4
+pynput==1.7.7                      # keyboard node in pluto_ros2_package (evdev comes from apt python3-evdev)
+pytest==8.3.3
+ipython==8.29.0

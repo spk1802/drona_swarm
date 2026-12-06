@@ -1,0 +1,7 @@
+/**:
+  ros__parameters:
+    image_topic: "/camera/camera/color/image_raw"
+    info_topic: "/camera/camera/color/camera_info"
+    dictionary: "DICT_4X4_50"
+    marker_length: 0.10
+    show_window: true

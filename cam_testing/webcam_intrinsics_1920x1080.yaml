@@ -1,0 +1,65 @@
+image_width: 1920
+image_height: 1080
+camera_name: webcam
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1629.355523582776
+  - 0.0
+  - 919.8858504927399
+  - 0.0
+  - 1634.7893505304564
+  - 510.2247574903888
+  - 0.0
+  - 0.0
+  - 1.0
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data:
+  - 0.1488325059751329
+  - -0.2517193431762349
+  - -0.007677171600217249
+  - -0.007438655157604689
+  - 0.32101761292397546
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - 1629.355523582776
+  - 0.0
+  - 919.8858504927399
+  - 0.0
+  - 0.0
+  - 1634.7893505304564
+  - 510.2247574903888
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+calibration:
+  derived_from: webcam_intrinsics.yaml (1280x720 checkerboard 2026-12-02 22:17, rms
+    0.2667 px, 35 views)
+  method: 1080p = 1280x720 view x 1.49531 + (-0.34, -0.26) px (same scale on both
+    axes), measured on the 5 ArUco floor markers at both sizes (2026-12-02, 0.32 px
+    RMS); distortion unchanged (same optics)
+  camera: Kreo Owl Camera (USB 0c45:636d), 1920x1080, autofocus False, focus 200,
+    zoom 0
+  redo: 'a real 1080p checkerboard: webcam_checkerboard_calibrate.py --color-profile
+    1920,1080,30 (overwrites this)'

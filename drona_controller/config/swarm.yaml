@@ -1,0 +1,292 @@
+mission:
+  common:
+    drones: ''
+    marker_ids: ''
+    num_markers: ''
+    mission: true
+    drones_file: /ws/src/drona_swarm/pluto_swarm_bridge/config/drones.yaml
+    hw_params_dir: /ws/src/drona_swarm/pluto_swarm_bridge/config/hw_params
+    lf_params: ''
+    params: ''
+
+    line_z: 0.8
+    line_x: 0.05
+    line_y: 0.0
+    wave_amplitude: 0.20
+    wave_period: 7.0
+    wave_cycles: 3
+    hold_s: 3.0
+    wave_z_tol: 0.06
+    sync_clock: false
+
+    vf_speed: ''
+    form_tol_xy: ''
+    form_tol_z: ''
+    cbf_gamma: ''
+    cbf_gamma_box: ''
+    carrot_reset: ''
+    arena_margin: ''
+    start_timeout: 90.0
+    assemble_timeout: 60.0
+    arena_size_x: 2.13
+    arena_size_y: 2.85
+
+    max_climb: 0.20
+    max_descent: 0.20
+    takeoff_climb: 0.15
+    throttle_min: auto
+    smc_z_notch_wn: 0.0
+    max_height: 1.45
+    kill_height: 2.0
+    use_tof: false
+    reacquire_radius: 10.0
+
+    localization: pnp
+    pnp_calib: /ws/src/drona_swarm/cam_testing/arena_pnp.yaml
+    color_profile: 1280,720,60
+    camera_height: 3.05
+    cam_z_offset: -0.10
+    arena_offset_x: -1.35
+    arena_offset_y: -0.80
+
+    start_delay: 4.0
+    rviz: true
+    log: true
+    log_dir: /ws/src/drona_swarm/logs/flights
+    video: false
+    video_fps: 10
+    depth_profile: 848,480,30
+
+  task1:
+    line_dir: diagonal
+    delta: auto
+    slot_order: ''
+    line_z: 0.9
+    wave_amplitude: 0.30
+    wave_period: 6.2
+
+  task2:
+    line_z: 0.5
+    wave_amplitude: 0.10
+    wave_period: 6.2
+    line_x: 0.05
+    circle_radius: 0.42
+    arena_size_x: 1.75
+    form_tol_xy: 0.15
+    wave_cycles: 3
+    circle_period: 26.2
+    ccw: true
+    k_wave: 1
+    k_sigma: 2.0
+    max_ring_speed: 0.25
+
+  single_task1: &single
+    mission: true
+    drone: pluto_1
+    estimator: line_formation
+    drones_file: /ws/src/drona_swarm/pluto_swarm_bridge/config/drones.yaml
+    host: ''
+    port: ''
+    trim_roll: ''
+    trim_pitch: ''
+    line_x: 0.0
+    line_y: 0.0
+    line_z: 0.9
+    wave_amplitude: 0.25
+    wave_period: 6.2
+    wave_cycles: 3
+    hold_s: 3.0
+    wave_z_tol: 0.06
+    max_climb: 0.15
+    max_descent: 0.15
+    max_height: 1.3
+    kill_height: 1.8
+    smc_z_notch_wn: 0.0
+    use_tof: true
+    liftoff_climb: ''
+    vf_speed: ''
+    form_tol_xy: ''
+    form_tol_z: ''
+    carrot_reset: ''
+    arena_margin: ''
+    arena_size_x: 2.13
+    arena_size_y: 2.85
+    localization: pnp
+    pnp_calib: /ws/src/drona_swarm/cam_testing/arena_pnp.yaml
+    color_profile: 1280,720,60
+    camera_height: 3.05
+    arena_offset_x: -1.35
+    arena_offset_y: -0.80
+    start_delay: 4.0
+    log: true
+    rviz: true
+    record: true
+    log_dir: /ws/src/drona_swarm/logs
+    video: false
+    video_fps: 10
+    depth_profile: 848,480,30
+
+  single_task2:
+    <<: *single
+    circle_radius: 0.5
+    circle_period: 30.0
+    ccw: true
+    k_wave: 1
+    k_sigma: 2.0
+    max_ring_speed: 0.25
+
+stabilizer:
+  smc_xy_k: 0.7
+  smc_xy_K: 0.03
+  smc_xy_Phi: 0.15
+  smc_xy_tau: 0.3
+  smc_xy_ki: 0.2
+  smc_xy_imax: 0.25
+  smc_k_v: 2.0
+  smc_v_max_xy: 0.5
+  smc_max_tilt_deg: 10.0
+  smc_z_k: 0.6
+  smc_z_K: 0.02
+  smc_z_Phi: 0.20
+  smc_z_tau: 0.35
+  smc_z_ki: 0.15
+  smc_z_imax: 0.10
+  smc_z_notch_zeta: 0.12
+  smc_z_notch_damp: 0.7
+  ground_xy_hold_z: 0.1
+  liftoff_climb: 0.13
+  liftoff_ramp: 0.10
+  liftoff_climb_max: 0.25
+  liftoff_vz_detect: 0.15
+  liftoff_backoff: 0.04
+  takeoff_cap_tol: 0.15
+  trim_start_up: 0.03
+  trim_ramp_s: 0.3
+  liftoff_height: 0.06
+  liftoff_confirm_s: 0.2
+  takeoff_speed: 0.3
+  takeoff_ref_z: 0.03
+  takeoff_max_lead: 0.1
+  arm_time: 1.0
+  lock_settle_time: 2.0
+  takeoff_abort_s: 4.0
+  takeoff_abort_slide: 0.15
+  runaway_vz: 0.8
+  runaway_vz_s: 0.4
+  runaway_vz_hard: 1.4
+  runaway_above: 0.30
+  state_estimate_timeout: 0.5
+  vision_loss_timeout: 1.0
+  ff_timeout: 0.2
+  use_ff_accel: true
+  auto_resume: false
+  throttle_mode: climb_rate
+  hover_throttle: 1500.0
+  throttle_max: 1825.0
+  max_tilt_rc: 250.0
+  angle_scale_deg_per_rc: 0.08
+  kp_xy: 88.0
+  ki_xy: 12.0
+  kd_xy: 100.0
+  int_limit_xy: 5.0
+  int_limit_z: 1.5
+  kp_z: 1.0
+  ki_z: 0.05
+  kd_z: 0.0
+  target_yaw: 0.0
+  kp_yaw: 100.0
+  max_yaw_rc: 60.0
+  yaw_deadband_deg: 3.0
+  yaw_slew_rc_per_s: 100.0
+  hold_takeoff_yaw: true
+  land_guided: true
+  land_with_fc_command: true
+  land_speed: 0.15
+  land_slow_height: 0.30
+  land_slow_speed: 0.08
+  land_timeout: 8.0
+  land_disarm_height: 0.07
+  land_touch_height: 0.1
+  land_touch_vz: 0.03
+  land_vz_avg_s: 0.3
+  land_touch_s: 0.3
+  land_touch_max_s: 0.5
+  land_skid_speed: 0.08
+  land_skid_s: 0.2
+  land_glitch_below: 0.15
+  land_floor_wait: 3.0
+
+vf_cbf_formation:
+  V_c: 0.15
+  V_t: 0.15
+  lift_z: 0.35
+  lift_through: true
+  k_e: 4.0
+  k_s: 1.0
+  k_phi: 1.0
+  k_z: 1.5
+  v_tot: 1.0
+  circle_field: atan
+  k_sigma: 0.0
+  a_max_ref: 0.6
+  carrot_reset: 0.50
+  carrot_a_tau: 0.15
+  form_tol_xy: 0.10
+  form_tol_z: 0.08
+  form_hold_s: 1.0
+  airborne_z: 0.1
+  takeoff_lead: 0.1
+  drone_diagonal: 0.232
+  cbf_margin: 0.12
+  cbf_gamma: 3.0
+  cbf_gamma_box: 2.0
+  cbf_order: 1
+  cbf_box: true
+  v_max: 1.0
+  arena_margin: 0.30
+  arena_max_z: 1.5
+  marker_margin: 0.08
+  level_max_deg: 6.0
+  level_window: 25
+  discover_s: 5.0
+  rate: 50.0
+  require_link: true
+  link_timeout: 1.0
+  hold_s: 2.0
+  land: false
+
+wave:
+  phase_step_deg: 90.0
+  ramp_time: 2.0
+  marker_margin: 0.08
+  sync_a: 2.0
+  sync_b: 2.5
+  sync_d: 1.2
+  sync_rate_min: 0.2
+  min_sep: 0.4
+  settle_time: 2.0
+  sep_guard: 0.5
+  sep_push: 1.0
+  sep_max_shift: 0.15
+  max_start_offset: 0.35
+  rate: 25.0
+  land: true
+  start_timeout: 40.0
+  land_timeout: 15.0
+  task_timeout: 120.0
+
+swarm_guard:
+  repeat_s: 3.0
+  down_timeout: 40.0
+  collision_check: true
+  marker_suffix: whycon/markers
+  marker_timeout: 0.3
+  near_miss_r_xy: 0.232
+  collision_r_xy: 0.15
+  collision_dz: 0.1
+
+estimator:
+
+bridge:
+
+per_drone: {}

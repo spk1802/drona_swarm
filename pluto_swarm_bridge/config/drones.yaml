@@ -1,0 +1,11 @@
+router: anonymous
+
+drones:
+  - {name: pluto_1, ap_ssid: Pluto_2026_2490, ip: 192.168.0.196, port: 23, trim_roll: 0, trim_pitch: 0, rc_roll_offset: -4, rc_pitch_offset: -16}
+  - {name: pluto_2, ap_ssid: Pluto_2026_2489, ip: 192.168.0.98, port: 23, trim_roll: 0, trim_pitch: 0, marker_id: 2, rc_roll_offset: -8, rc_pitch_offset: -18}
+  - {name: pluto_3, ap_ssid: Pluto_2026_2505, ip: 192.168.0.70, port: 23, trim_roll: 0, trim_pitch: 0, marker_id: 3, rc_roll_offset: 17, rc_pitch_offset: -12}
+  - {name: pluto_4, ap_ssid: Pluto_2026_2498, ip: 192.168.0.103, port: 23, trim_roll: 3, trim_pitch: 0, marker_id: 4, rc_roll_offset: -17, rc_pitch_offset: -30}
+  - {name: pluto_5, ap_ssid: Pluto_2026_2473, ip: 192.168.0.54, port: 23, trim_roll: 3, trim_pitch: 0, marker_id: 5, rc_roll_offset: -28, rc_pitch_offset: 13}
+  - {name: pluto_6, ap_ssid: Pluto_2026_2477, ip: 192.168.0.195, port: 23, trim_roll: 0, trim_pitch: 0}
+  - {name: pluto_7, ap_ssid: Pluto_2026_2474, ip: 192.168.0.40, port: 23, trim_roll: -2, trim_pitch: -5, marker_id: 1, rc_roll_offset: 20, rc_pitch_offset: 60}
+  - {name: pluto_8, ap_ssid: Pluto_2026_2476, port: 23, trim_roll: 0, trim_pitch: 0}

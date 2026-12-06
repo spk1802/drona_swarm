@@ -1,0 +1,56 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+    drone_ns: pluto_1
+
+    use_ros_rc: false
+    enable_msp_server: true
+    msp_port: 2323
+
+    host: 127.0.0.1
+    port: 2323
+    topic_prefix: msp/
+    auth_key_file: ''
+    rate_hz: 25.0
+    trim_roll: 0
+    trim_pitch: 0
+    acc_signs: [1.0, 1.0, 1.0]
+    gyro_signs: [1.0, 1.0, 1.0]
+    gyro_raw_per_dps: 16.4
+    aux1: 1000
+    aux2: 1000
+    aux3: 1500
+    att_signs: [1.0, -1.0, -1.0]
+
+    attitude_source: fc
+    use_imu_accel: false
+    use_magnetometer: false
+    use_rgbd: false
+    sigma_a_xy: 2.0
+    sigma_a_z: 1.5
+    camera_height: 3.0
+    marker_z_offset: 0.0258
+    tof_ground_offset: -0.012
+    vision_timeout: 0.4
+    publish_rate: 25.0
+
+    target_z: 1.0
+    takeoff_speed: 0.3
+    vision_loss_timeout: 1.0
+    lock_settle_time: 2.0
+    hover_throttle: 1500.0
+    throttle_mode: climb_rate
+    max_tilt_rc: 250.0
+    angle_scale_deg_per_rc: 0.08
+    max_yaw_rc: 150.0
+    kp_xy: 88.0
+    ki_xy: 12.0
+    kd_xy: 100.0
+    kp_z: 1.0
+    ki_z: 0.05
+    kd_z: 0.0
+    max_climb: 0.4
+    max_descent: 0.3
+    kp_yaw: 0.0
+    land_with_fc_command: true
+    land_timeout: 8.0

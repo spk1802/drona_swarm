@@ -1,0 +1,11 @@
+.git
+build/
+install/
+log/
+logs/
+**/__pycache__
+*.bag
+*.mcap
+*.mp4
+**/.env
+**/.env.*

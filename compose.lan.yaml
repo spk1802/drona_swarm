@@ -1,0 +1,9 @@
+services:
+  dev:
+    environment:
+      ROS_LOCALHOST_ONLY: "0"
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+  dev-cpu:
+    environment:
+      ROS_LOCALHOST_ONLY: "0"
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}

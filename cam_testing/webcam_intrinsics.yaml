@@ -1,0 +1,65 @@
+image_width: 1280
+image_height: 720
+camera_name: webcam
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1089.6439691988792
+  - 0.0
+  - 615.4080762468919
+  - 0.0
+  - 1093.2778825330242
+  - 341.3905862265275
+  - 0.0
+  - 0.0
+  - 1.0
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data:
+  - 0.1488325059751329
+  - -0.2517193431762349
+  - -0.007677171600217249
+  - -0.007438655157604689
+  - 0.32101761292397546
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - 1089.6439691988792
+  - 0.0
+  - 615.4080762468919
+  - 0.0
+  - 0.0
+  - 1093.2778825330242
+  - 341.3905862265275
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+calibration:
+  rms_px: 0.2667
+  views: 35
+  board_inner_corners:
+  - 8
+  - 6
+  square_mm: 24.0
+  date: 2026-12-02 22:17
+  camera: 'Kreo Owl Camera: Kreo Owl Camer (USB 0c45:636d), 1280x720, autofocus False,
+    focus 200, zoom 0'

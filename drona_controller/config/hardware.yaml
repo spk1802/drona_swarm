@@ -1,0 +1,144 @@
+/**:
+  ros__parameters:
+    use_sim_time: false
+    drone_ns: pluto_1
+
+    host: 192.168.4.1
+    port: 23
+    rate_hz: 25.0
+    trim_roll: 0
+    trim_pitch: 0
+    rc_timeout: 0.5
+    acc_signs: [-1.0, -1.0, 1.0]
+    gyro_signs: [1.0, 1.0, 1.0]
+    gyro_raw_per_dps: 16.4
+    aux1: 2000
+    aux2: 1000
+    aux3: 1500
+    att_signs: [1.0, -1.0, -1.0]
+
+    attitude_source: fc
+    use_imu_accel: true
+    use_magnetometer: true
+    use_whycon_yaw: true
+    whycon_yaw_sign: -1.0
+    whycon_yaw_zero_at_start: true
+    whycon_yaw_std: 0.08
+    whycon_yaw_gate_rad: 0.6
+    use_rgbd: false
+    use_whycon: true
+    publish_rate: 25.0
+    sigma_a_xy: 1.2
+    sigma_a_z: 1.5
+    whycon_frame: camera
+    arena_offset_x: 0.0
+    arena_offset_y: 0.0
+    arena_swap_xy: true
+    arena_sign_x: 1.0
+    arena_sign_y: -1.0
+    arena_sign_z: -1.0
+    camera_height: 2.86
+    camera_x: 0.0
+    camera_y: 0.0
+    marker_z_offset: 0.03
+    tof_ground_offset: 0.0
+    whycon_std_xy: 0.02
+    whycon_std_z: 0.08
+    tof_std: 0.03
+    vision_timeout: 0.4
+
+    target_x: 0.0
+    target_y: 0.0
+    target_z: 1.0
+    takeoff_speed: 0.3
+    vision_loss_timeout: 1.0
+    arm_time: 1.0
+    lock_settle_time: 2.0
+    hover_throttle: 1500.0
+    throttle_mode: climb_rate
+    max_tilt_rc: 250.0
+    angle_scale_deg_per_rc: 0.08
+    max_yaw_rc: 60.0
+    kp_xy: 88.0
+    ki_xy: 12.0
+    int_limit_xy: 5.0
+    int_limit_z: 1.5
+    kd_xy: 100.0
+    kp_z: 1.0
+    ki_z: 0.05
+    kd_z: 0.0
+    max_climb: 0.4
+    max_descent: 0.3
+    kp_yaw: 100.0
+    yaw_deadband_deg: 3.0
+    yaw_slew_rc_per_s: 100.0
+    hold_takeoff_yaw: true
+    rc_pitch_offset: 0.0
+    rc_roll_offset: 0.0
+    land_with_fc_command: true
+    land_timeout: 8.0
+    land_guided: true
+    land_speed: 0.15
+    land_slow_height: 0.30
+    land_slow_speed: 0.08
+
+    smc_xy_k: 0.7
+    smc_xy_K: 0.03
+    smc_xy_Phi: 0.15
+    smc_xy_tau: 0.3
+    smc_xy_ki: 0.2
+    smc_xy_imax: 0.25
+    smc_k_v: 2.0
+    smc_v_max_xy: 0.5
+    smc_max_tilt_deg: 10.0
+    smc_z_k: 0.6
+    smc_z_K: 0.02
+    smc_z_Phi: 0.20
+    smc_z_tau: 0.35
+    smc_z_ki: 0.15
+    smc_z_imax: 0.10
+    liftoff_climb: 0.13
+    liftoff_ramp: 0.10
+    liftoff_climb_max: 0.25
+    liftoff_vz_detect: 0.15
+    liftoff_backoff: 0.04
+    trim_start_up: 0.03
+    trim_ramp_s: 0.3
+
+    liftoff_height: 0.06
+    takeoff_abort_s: 4.0
+    takeoff_abort_slide: 0.15
+    runaway_vz: 0.8
+    runaway_vz_s: 0.4
+    runaway_vz_hard: 1.4
+    runaway_above: 0.30
+
+/**/vf_cbf_formation:
+  ros__parameters:
+    V_c: 0.15
+    V_t: 0.15
+    lift_z: 0.35
+    lift_through: true
+    k_e: 4.0
+    k_s: 1.0
+    k_phi: 1.0
+    k_z: 1.5
+    v_tot: 1.0
+    circle_field: atan
+    k_sigma: 0.0
+    a_max_ref: 0.6
+    carrot_reset: 0.50
+    form_tol_xy: 0.10
+    form_tol_z: 0.08
+    form_hold_s: 1.0
+
+    drone_diagonal: 0.232
+    cbf_margin: 0.12
+    cbf_gamma: 3.0
+    cbf_gamma_box: 2.0
+    cbf_order: 1
+    level_max_deg: 6.0
+    v_max: 1.0
+    cbf_box: true
+    arena_margin: 0.30
+    marker_margin: 0.08

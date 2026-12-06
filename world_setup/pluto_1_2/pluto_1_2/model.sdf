@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="pluto_1_2">
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.0521521</mass>
+        <inertia>
+          <ixx>6.42997e-05</ixx><ixy>-6.46402e-08</ixy><ixz>1.24717e-07</ixz>
+          <iyy>6.60715e-05</iyy><iyz>5.49965e-09</iyz><izz>0.000124132</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://pluto_1_2/meshes/base_link.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="collision">
+        <pose>-0.000727873 -0.000256825 0.000993846 0 0 0</pose>
+        <geometry><box><size>0.164421 0.163539 0.0484287</size></box></geometry>
+      </collision>
+    </link>
+    <link name="rotor_0">
+      <pose>0.0454771 -0.0463099 0.0110283 0 0 0</pose>
+      <inertial>
+        <pose>3.19083e-05 4.81056e-05 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28092e-08</ixx><ixy>-3.20707e-08</ixy><ixz>2.55253e-13</ixz>
+          <iyy>3.36495e-08</iyy><iyz>2.34037e-13</iyz><izz>6.57571e-08</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://pluto_1_2/meshes/rotor_0.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_0</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      </axis>
+    </joint>
+    <link name="rotor_1">
+      <pose>0.0454771 0.0456233 0.0110273 0 0 0</pose>
+      <inertial>
+        <pose>3.24864e-05 -3.49449e-08 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28523e-08</ixx><ixy>3.21338e-08</ixy><ixz>1.65636e-13</ixz>
+          <iyy>3.37349e-08</iyy><iyz>-1.66685e-13</iyz><izz>6.58863e-08</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://pluto_1_2/meshes/rotor_1.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      </axis>
+    </joint>
+    <link name="rotor_2">
+      <pose>-0.0463944 0.0456233 0.0112438 0 0 0</pose>
+      <inertial>
+        <pose>6.72333e-05 -7.2846e-05 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28093e-08</ixx><ixy>-3.20708e-08</ixy><ixz>-2.56067e-13</ixz>
+          <iyy>3.36497e-08</iyy><iyz>-2.33761e-13</iyz><izz>6.57574e-08</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://pluto_1_2/meshes/rotor_2.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      </axis>
+    </joint>
+    <link name="rotor_3">
+      <pose>-0.0463944 -0.0463099 0.0102428 0 0 0</pose>
+      <inertial>
+        <pose>-7.47885e-05 -0.000166164 0 0 0 0</pose>
+        <mass>0.000461975</mass>
+        <inertia>
+          <ixx>3.28522e-08</ixx><ixy>3.21338e-08</ixy><ixz>-1.66047e-13</ixz>
+          <iyy>3.37349e-08</iyy><iyz>1.67972e-13</iyz><izz>6.58863e-08</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://pluto_1_2/meshes/rotor_3.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rotor_3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1e+16</lower><upper>1e+16</upper></limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>
