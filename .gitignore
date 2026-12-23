@@ -1,0 +1,11 @@
+# Secrets: never commit
+config/pluto_team_key
+pluto_swarm_bridge/config/ap_passwords.yaml
+**/.env
+
+# Build output and caches
+build/
+install/
+log/
+**/__pycache__/
+*.pyc
