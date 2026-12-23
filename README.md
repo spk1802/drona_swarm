@@ -12,8 +12,20 @@ Formation control for a swarm of Pluto 1.2 nano-drones, in ROS 2 Humble:
 It runs both in Gazebo Harmonic simulation and on real drones, which are tracked by an overhead USB webcam and
 WhyCode markers. Everything runs inside Docker.
 
+## Videos
+
+Flights on real drones in the arena:
+
+| Video | Length | What it shows |
+| ----- | ------ | ------------- |
+| [Task 1](videos/Task_1.mp4) | 1:20 | Line formation flying the travelling wave |
+| [Task 2](videos/Task_2.mp4) | 1:57 | Turning ring formation with the wave |
+
+Click a link, and GitHub plays the video on the file page.
+
 ## Contents
 
+- [Videos](#videos)
 - [Repository layout](#repository-layout)
 - [Requirements](#requirements)
 - [Setup](#setup)
@@ -36,6 +48,7 @@ WhyCode markers. Everything runs inside Docker.
 | `docker/`, `compose.yaml` | Docker image and container setup |
 | `scripts/` | Host setup, environment check, plotting tools |
 | `logs/`, `docs/results/` | Recorded runs and results |
+| `videos/` | Task 1 and Task 2 flight videos |
 
 ## Requirements
 
